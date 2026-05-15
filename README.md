@@ -1,0 +1,7 @@
+setup
+architecture
+endpoints
+workflow explanation
+chunking strategy
+design decisions
+tradeoffs

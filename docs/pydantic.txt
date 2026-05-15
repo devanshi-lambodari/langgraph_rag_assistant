@@ -1,0 +1,5 @@
+Pydantic is used for data validation in Python.
+
+It uses Python type annotations to validate incoming data.
+
+FastAPI relies heavily on Pydantic models.

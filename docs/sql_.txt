@@ -1,0 +1,202 @@
+create database students
+
+use students;
+
+CREATE TABLE students(
+id int primary key,
+name varchar(50),
+marks int NOT NULL,
+class Varchar(5)
+);
+
+insert into students values( 1, "Aman", 78, "A");
+insert into students values( 2, "Riya", 85, "A");
+insert into students values( 3, "Neha", 92, "B");
+insert into students values( 4, "Karan", 67, "B");
+insert into students values( 5, "Pooja", 88, "A");
+
+
+❓ Question
+Write an SQL query to display all columns for all students:-
+
+select * from students;
+
+❓ Question
+Write an SQL query to display only the names and marks of all students:-
+
+select name, marks from students;
+
+❓ Question
+Write an SQL query to show names and marks of students who scored more than 80:-
+
+select name, marks from students where marks > 80 ;
+
+🧠 Coach Insight (important)
+
+WHERE always filters rows, not columns.
+Mentally think:
+
+“Which rows do I want to keep?”
+
+❓ Question
+Write an SQL query to display names and marks of all students sorted by marks from highest to lowest:-
+
+select name, marks from students order by marks desc;
+
+🧠 Coach Insight
+
+Default sorting is ASC (ascending).
+You explicitly used DESC, which shows clear intent — very good habit.
+
+❓ Question
+Write an SQL query to show the top 2 students with the highest marks:-
+
+select name, marks from students order by marks desc limit 2;
+
+❓ Question
+Write an SQL query to count the total number of students:-
+
+🧠 Coach Insight
+Use:
+COUNT(*) → number of rows
+COUNT(column) → number of non-NULL values in that column
+- aggregation returns one value, not rows
+
+
+❓ Question
+What if we want to select records 4 - 5 (inclusive)?
+The SQL query below says "return only 3 records, start on record 4 (OFFSET 3)":-
+
+select * from students 
+limit 2 offset 3;
+
+❓ Question
+Write an SQL query to find the average marks of all students:-
+
+select avg(marks) from students;
+
+❓ Question
+Write an SQL query to find the average marks for each class:-
+
+select avg(marks) from students group by class;
+
+🧠 Coach Insight (THIS IS KEY)
+
+Think of GROUP BY as:
+
+“Split the table into buckets, then calculate something per bucket.”
+
+You don’t manually write queries per bucket — SQL does that for you.
+
+❓ Question
+Write an SQL query to find classes whose average marks are greater than 80:-
+
+select class, avg(marks) from students group by class having avg(marks) > 80;
+
+🧠 Coach Insight (lock this in)
+
+WHERE → filters rows
+
+GROUP BY → forms groups
+
+HAVING → filters groups
+
+Always SELECT the group column unless there’s a strong reason not to
+
+🔥 Query 10 — JOINs Begin (IMPORTANT)
+
+❓ Question
+Write an SQL query to display student name, marks, and their teacher’s name:-
+
+SELECT students.name, students.marks, classes.teacher
+FROM students
+JOIN classes
+ON students.class = classes.class;
+
+
+❓ Question
+Show student name, marks, and teacher name
+only for students who scored more than 80:-
+
+SELECT students.name, students.marks, teachers.name
+FROM students
+JOIN teachers
+ON students.class = teachers.class
+WHERE students.marks > 80;
+
+
+🧠 Coach Insight (lock this in)
+
+After a JOIN, always think:
+
+“Prefix columns with table name.”
+
+This avoids 90% of real-world SQL errors.
+
+
+❓ Question
+Find the average marks of students for each teacher:-
+
+SELECT teachers.name, AVG(students.marks)
+FROM teachers
+JOIN students
+ON students.class = teachers.class
+GROUP BY teachers.name;
+
+
+❓ Question
+Write an SQL query to show the names of students who scored above the average marks of the class:-
+
+SELECT name FROM students WHERE marks > (SELECT AVG(marks) FROM students);
+
+
+❓ Question
+Write an SQL query to show the name of the student who scored the highest marks:-
+
+select name from students where marks in (select max(marks) from students); 
+or 
+select name from students where marks = (select max(marks) from students);
+
+🧠 Coach Insight
+Use IN when the subquery might return multiple values.
+
+
+🔥This is a proper brain teaser🔥
+
+❓ Question
+Show the teacher name whose students have the highest average marks:-
+
+SELECT t.name, AVG(s.marks) AS avg_marks
+FROM students s
+JOIN teachers t
+ON s.class = t.class
+GROUP BY t.name
+ORDER BY avg_marks DESC
+LIMIT 1;
+
+
+❓ Question
+Show the teacher name and the number of students they teach
+only for teachers who teach more than 2 students:-
+
+SELECT teachers.name, COUNT(students.name) FROM students JOIN teachers ON students.class = teachers.class GROUP BY teachers.name HAVING COUNT(students.name) > 2;
+
+❓ Question
+Show the teacher name and average marks
+only for teachers whose students all scored more than 70:-
+
+SELECT teachers.name, avg(students.marks) 
+FROM students
+JOIN teachers
+ON students.class = teachers.class
+GROUP BY teachers.name
+having min(students.marks) > 70;
+
+🧠 Big SQL Lesson (important)
+
+When question says:
+all / every / none
+
+Think:
+MIN() or MAX()
+

@@ -1,0 +1,5 @@
+FastAPI uses decorators like @app.get and @app.post for routing.
+
+Routes define API endpoints.
+
+Each route handles specific HTTP requests.
